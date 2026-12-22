@@ -24,7 +24,7 @@ export default function RoseCard({
             {header}
           </span>
           {/* Card description */}
-          <h3 className="text-2xl font-semibold leading-snug">
+          <h3 className="text-xl font-semibold leading-snug lg:text-2xl">
             {details}
           </h3>
         </div>

@@ -21,7 +21,7 @@ export default function LoginPage() {
         {/* login form */}
         <LoginForm />
 
-        {/* demo account (recruiters) */}
+        {/* login as guest */}
         <Suspense fallback={null}>
           <DemoLoginButton />
         </Suspense>

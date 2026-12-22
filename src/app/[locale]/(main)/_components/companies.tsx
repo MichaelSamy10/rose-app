@@ -17,9 +17,9 @@ export default function Companies() {
   const t = useTranslations('pages.home.companies');
 
   return (
-    <section className="container m-auto mb-96 mt-36 flex w-fit flex-col gap-10 rounded-2xl bg-maroon-50 px-6 py-10 dark:bg-zinc-700">
+    <section className="m-auto mb-20 mt-16 flex w-11/12 flex-col gap-8 rounded-2xl bg-maroon-50 px-4 py-8 md:gap-10 md:px-6 md:py-10 lg:mb-96 lg:mt-36 xl:w-fit dark:bg-zinc-700">
       {/* Heading */}
-      <h3 className="text-center text-4xl font-bold text-maroon-700 dark:text-softPink-200">
+      <h3 className="text-center text-2xl font-bold md:text-4xl text-maroon-700 dark:text-softPink-200">
         {t.rich('heading', {
           span: (chunk: string) => (
             <span className="text-softPink-500 dark:text-maroon-400">
@@ -30,7 +30,7 @@ export default function Companies() {
       </h3>
 
       {/* Companies Logos */}
-      <div className="flex justify-center gap-16">
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 md:gap-x-12 xl:flex-nowrap xl:gap-16">
         {COMPANIES.map((company, index) => (
           <Image
             key={index}
@@ -38,6 +38,7 @@ export default function Companies() {
             alt="company logo"
             width={146}
             height={50}
+            className="h-auto w-24 sm:w-28 md:w-[146px]"
           />
         ))}
       </div>

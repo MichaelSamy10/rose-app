@@ -10,7 +10,7 @@ export default function MostPopularSkeleton() {
           <div className="h-6 w-48 rounded bg-zinc-200" />
         </div>
 
-        <div className="flex gap-4 text-sm font-medium">
+        <div className="hidden gap-4 text-sm font-medium sm:flex">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
@@ -21,7 +21,7 @@ export default function MostPopularSkeleton() {
       </div>
 
       {/* product grid skeleton */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {Array.from({ length: 8 }).map((_, i) => (
           <div
             key={i}

@@ -40,20 +40,15 @@ export default async function middleware(req: NextRequest) {
         req.nextUrl.origin,
       );
       loginUrl.searchParams.set('callbackUrl', pathname);
-      // Demo mode: sign visitors (e.g. recruiters) in automatically
-      // with the demo account instead of asking for credentials.
-      if (process.env.NEXT_PUBLIC_DEMO_ENABLED === 'true') {
-        loginUrl.searchParams.set('demo', '1');
-      }
       return NextResponse.redirect(loginUrl);
     }
     return intlMiddleware(req);
   }
 
-  // 3. Prevent logged-in users from accessing Auth Routes
+  // 3. Prevent logged-in users from accessing Auth Routes -> send them home
   if (token) {
     return NextResponse.redirect(
-      new URL(`/${locale}/dashboard`, req.nextUrl.origin),
+      new URL(`/${locale}`, req.nextUrl.origin),
     );
   }
 

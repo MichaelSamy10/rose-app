@@ -54,7 +54,7 @@ export default function TestimonialsContent() {
               {data.testimonials.length == 0 ? (
                 <NoTestimonials />
               ) : (
-                <CarouselContent className="-ml-16 lg:px-5">
+                <CarouselContent className="-ml-6 md:-ml-16 lg:px-5">
                   {/* Carousel Items */}
                   {(data.testimonials.length < 4
                     ? [
@@ -67,7 +67,7 @@ export default function TestimonialsContent() {
                       // Carousel Item
                       <CarouselItem
                         key={`${testimonial._id}${i}`}
-                        className="flex items-center justify-center pl-16 md:basis-1/2 lg:basis-1/3"
+                        className="flex items-center justify-center pl-6 md:basis-1/2 md:pl-16 lg:basis-1/3"
                       >
                         <TestimonialItem
                           name={`${testimonial.user.firstName} ${testimonial.user.lastName}`}

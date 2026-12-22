@@ -10,9 +10,9 @@ export function CardDemo() {
   const t = useTranslations('pages.home.hero-card');
 
   return (
-    <section className="mx-auto mt-10">
-      <div className="flex items-center justify-center gap-6">
-        <div className="relative h-[440px] w-80 shrink-0 overflow-hidden rounded-2xl">
+    <section className="mx-auto mt-6 md:mt-10">
+      <div className="flex flex-col-reverse items-stretch justify-center gap-4 md:gap-6 lg:flex-row lg:items-center">
+        <div className="relative h-64 w-full shrink-0 overflow-hidden rounded-2xl sm:h-80 lg:h-[440px] lg:w-80">
           <Image
             src="/images/heroImage.png"
             alt="Special gifts"

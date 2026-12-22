@@ -9,13 +9,13 @@ export default function SupportInfo({
   return (
     <div className="flex items-center gap-4">
       {/* Icon container */}
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-maroon-600 text-white">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-maroon-600 text-white">
         <Icon size={30} strokeWidth={1} />
       </div>
 
       <div className="flex flex-col">
         {/* Support title */}
-        <h4 className="text-xl font-semibold text-maroon-600">
+        <h4 className="text-lg font-semibold text-maroon-600 md:text-xl">
           {title}
         </h4>
         {/* Support description */}

@@ -71,8 +71,8 @@ export const authOptions: NextAuthOptions = {
       authorize: credentials =>
         signInWithApi(credentials?.email, credentials?.password),
     }),
-    // Demo account for recruiters/visitors. Credentials live only in
-    // server-side env vars and are never sent to the browser.
+    // Guest account. Credentials live only in server-side env vars
+    // and are never sent to the browser.
     Credentials({
       id: 'demo',
       name: 'Demo',

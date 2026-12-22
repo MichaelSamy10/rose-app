@@ -59,14 +59,14 @@ export default function CarouselDemo() {
     // Carousel
     <Carousel
       setApi={setApi}
-      className="relative h-[440px] w-full overflow-x-hidden rounded-2xl [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="relative h-80 w-full min-w-0 overflow-x-hidden sm:h-96 lg:h-[440px] rounded-2xl [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {/* Carousel content container */}
       <CarouselContent>
         {slides.map((slide, index) => (
           <CarouselItem key={index}>
             <Card className="h-full overflow-hidden">
-              <CardContent className="relative h-[440px] p-0">
+              <CardContent className="relative h-80 p-0 sm:h-96 lg:h-[440px]">
                 {/* Slide image */}
                 <Image
                   src={slide.src}
@@ -80,12 +80,14 @@ export default function CarouselDemo() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent" />
 
                 {/* Slide text content */}
-                <div className="absolute inset-0 flex items-end p-6 text-white">
-                  <div className="flex flex-col gap-3">
-                    <h3 className="max-w-[320px] text-4xl font-semibold">
+                <div className="absolute inset-0 flex items-end p-4 pb-20 text-white sm:p-6 sm:pb-6">
+                  <div className="flex flex-col gap-2 sm:gap-3">
+                    <h3 className="max-w-[320px] text-2xl font-semibold sm:text-4xl">
                       {t('header')}
                     </h3>
-                    <p>{t('sub-header')}</p>
+                    <p className="text-sm sm:text-base">
+                      {t('sub-header')}
+                    </p>
 
                     {/* Button linking to products page */}
                     <Button

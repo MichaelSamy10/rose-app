@@ -25,12 +25,12 @@ export default function MostPopular() {
   return (
     <section className="mx-auto">
       {/* tabs */}
-      <div className="my-5 flex items-center justify-between">
+      <div className="my-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {/* ToDo : hady is working on the component  */}
-        <div className="text-2xl font-bold text-maroon-700 dark:text-pink-200">
+        <div className="text-xl font-bold text-maroon-700 sm:text-2xl dark:text-pink-200">
           <h2>Most Popular</h2>
         </div>
-        <div className="flex gap-8 text-sm font-medium">
+        <div className="-mx-1 flex gap-5 overflow-x-auto whitespace-nowrap px-1 pb-1 text-sm font-medium [scrollbar-width:none] md:gap-8 [&::-webkit-scrollbar]:hidden">
           {occasions?.map(occasion => (
             <button
               key={occasion._id}
@@ -50,7 +50,7 @@ export default function MostPopular() {
       </div>
 
       {/* product */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {products?.map((product: Product) => (
           <ProductItem
             _id={product._id}
@@ -66,7 +66,7 @@ export default function MostPopular() {
       </div>
 
       <Link
-        href={`/product`}
+        href={`/products`}
         className="text-semibold flex items-center justify-end gap-2 p-2 text-maroon-700"
       >
         View Product

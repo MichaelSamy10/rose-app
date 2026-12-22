@@ -39,8 +39,8 @@ export default function SupportSection() {
   );
 
   return (
-    <section className="m-auto rounded-2xl bg-maroon-50 p-10">
-      <div className="mx-auto grid grid-cols-4 gap-6">
+    <section className="m-auto rounded-2xl bg-maroon-50 p-6 md:p-10">
+      <div className="mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {/* section data map */}
         {SupportData.map((item: SupportItem) => (
           <SupportInfo

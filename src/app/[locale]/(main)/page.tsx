@@ -10,7 +10,7 @@ import { CardDemo } from '@/components/home/hero-section';
 
 export default function Home() {
   return (
-    <div className="bg-white dark:bg-zinc-800">
+    <div className="overflow-x-hidden bg-white dark:bg-zinc-800">
       <div className="mx-auto w-11/12">
         <CardDemo />
         <OccasionsSection />

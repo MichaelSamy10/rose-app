@@ -1,7 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import useDemoLogin, { isDemoEnabled } from '../hooks/use-demo-login';
@@ -12,18 +10,6 @@ export default function DemoLoginButton() {
 
   // ^ Mutation
   const { error, demoLogin, isPending } = useDemoLogin();
-
-  // ^ Auto sign-in when visitors land on /login?demo=1
-  const searchParams = useSearchParams();
-  const autoTriggered = useRef(false);
-  const shouldAutoLogin = searchParams.get('demo') === '1';
-
-  useEffect(() => {
-    if (isDemoEnabled && shouldAutoLogin && !autoTriggered.current) {
-      autoTriggered.current = true;
-      demoLogin();
-    }
-  }, [shouldAutoLogin, demoLogin]);
 
   if (!isDemoEnabled) return null;
 

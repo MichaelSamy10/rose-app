@@ -51,18 +51,21 @@ export default function Gallery() {
   const t = useTranslations('pages.home.gallery');
 
   return (
-    <section className="container mx-auto mt-32">
+    <section className="container mx-auto mt-16 lg:mt-32">
       <SectionHeader
         title={t('title')}
         description={t('description')}
       />
 
       {/* Masonry Grid Gallery */}
-      <div className="mt-10 flex justify-center">
-        <div className="inline-grid grid-flow-col gap-3">
+      <div className="mt-6 flex justify-center md:mt-10">
+        <div className="grid w-full max-w-[1284px] grid-cols-3 gap-1.5 sm:gap-3">
           {/* Gallery Columns */}
           {GALLERY_COLUMNS.map((column, columnIndex) => (
-            <div key={columnIndex} className="grid gap-3">
+            <div
+              key={columnIndex}
+              className="flex flex-col gap-1.5 sm:gap-3"
+            >
               {/* Gallery Images */}
               {column.map((img, index) => (
                 <Image
@@ -71,6 +74,8 @@ export default function Gallery() {
                   alt="Gallery image"
                   width={420}
                   height={img.height}
+                  className="h-auto w-full"
+                  sizes="(max-width: 1284px) 33vw, 420px"
                 />
               ))}
             </div>

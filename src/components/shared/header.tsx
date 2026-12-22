@@ -31,7 +31,7 @@ export async function Header() {
   return (
     <header className="w-full bg-white shadow-sm dark:bg-zinc-800">
       {/* Top Bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-4 md:px-6 md:py-4">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0">
           <Image
@@ -39,7 +39,7 @@ export async function Header() {
             alt="Rose Logo"
             width={70}
             height={70}
-            className="h-auto object-contain"
+            className="h-auto w-12 object-contain sm:w-[70px]"
           />
         </Link>
 
@@ -67,7 +67,7 @@ export async function Header() {
         </div>
 
         {/* Right Section: Account, Wishlist, Cart, Bell, Language */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-6">
           {/* Account Dropdown */}
           <AccountDropdown
             trigger={
@@ -87,13 +87,13 @@ export async function Header() {
 
           <Separator
             orientation="vertical"
-            className="h-8"
+            className="hidden h-8 sm:block"
           />
 
           {/* Social/Utility Icons */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             {/* wishlist button */}
-            <button className="text-zinc-500 transition-colors hover:text-maroon-600 dark:text-zinc-400 dark:hover:text-softPink-300">
+            <button className="hidden text-zinc-500 transition-colors hover:text-maroon-600 sm:block dark:text-zinc-400 dark:hover:text-softPink-300">
               <Heart className="h-6 w-6 font-light" />
             </button>
 
@@ -109,7 +109,7 @@ export async function Header() {
             </Link>
 
             {/* notification button */}
-            <button className="relative text-zinc-500 transition-colors hover:text-maroon-600 dark:text-zinc-400 dark:hover:text-softPink-300">
+            <button className="relative hidden text-zinc-500 transition-colors hover:text-maroon-600 sm:block dark:text-zinc-400 dark:hover:text-softPink-300">
               <Bell className="h-6 w-6" />
               <span className="absolute -end-2.5 -top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-sm font-bold text-white ring-2 ring-white">
                 8
@@ -120,7 +120,7 @@ export async function Header() {
 
           <Separator
             orientation="vertical"
-            className="h-8"
+            className="hidden h-8 sm:block"
           />
 
           {/* Language Toggle */}
@@ -130,7 +130,7 @@ export async function Header() {
 
       {/* Navigation Bar (Maroon) */}
       <div className="w-full bg-maroon-700 text-white dark:bg-softPink-200 dark:text-maroon-900">
-        <nav className="mx-auto flex max-w-7xl items-center justify-center gap-12 px-4 py-3">
+        <nav className="mx-auto flex max-w-7xl items-center justify-start gap-6 overflow-x-auto whitespace-nowrap px-4 py-3 [scrollbar-width:none] md:justify-center md:gap-12 [&::-webkit-scrollbar]:hidden">
           {NAV_LINKS.map(link => (
             <Link
               key={link.href}

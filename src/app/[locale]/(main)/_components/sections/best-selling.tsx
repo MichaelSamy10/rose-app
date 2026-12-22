@@ -28,13 +28,13 @@ export default function BestSelling() {
   }
 
   return (
-    <section className="mx-auto mb-32 mt-24 grid grid-cols-4 items-center gap-12">
+    <section className="mx-auto mb-16 mt-14 grid grid-cols-1 items-center gap-8 lg:mb-32 lg:mt-24 lg:grid-cols-4 lg:gap-12">
       {/* ^ part one */}
-      <div className="bg-warning-200 col-span-1 space-y-5">
+      <div className="bg-warning-200 col-span-1 space-y-4 md:space-y-5">
         <h3 className="text-xl font-semibold tracking-widest text-pink-500 dark:text-maroon-400">
           {t('header.title')}
         </h3>
-        <h4 className="text-3xl font-bold text-maroon-700 dark:text-pink-200">
+        <h4 className="text-2xl font-bold md:text-3xl text-maroon-700 dark:text-pink-200">
           {t.rich('header.description', {
             span: (chunk: React.ReactNode) => (
               <span className="text-pink-500 dark:text-maroon-400">
@@ -55,7 +55,7 @@ export default function BestSelling() {
 
       {/* ^ part two */}
 
-      <div className="col-span-3 w-full">
+      <div className="col-span-1 w-full min-w-0 px-6 lg:col-span-3 lg:px-0">
         <Carousel
           opts={{
             align: 'start',
@@ -68,7 +68,7 @@ export default function BestSelling() {
               {data?.map((product: Product) => (
                 <CarouselItem
                   key={product._id}
-                  className="flex basis-1/3 items-center justify-center"
+                  className="flex basis-full items-center justify-center sm:basis-1/2 lg:basis-1/3"
                 >
                   <ProductItem
                     _id={product._id}
