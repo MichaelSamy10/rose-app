@@ -9,7 +9,7 @@ export default function LowStockProducts() {
   const t = useTranslations('pages.dashboard');
 
   return (
-    <div className="flex max-h-112 flex-col rounded-xl bg-white p-6">
+    <div className="flex max-h-112 min-w-0 flex-col rounded-xl bg-white p-4 sm:p-6">
       {/* title  */}
       <TitleComponents title={t('low-stock-products')} />
       {/* content */}

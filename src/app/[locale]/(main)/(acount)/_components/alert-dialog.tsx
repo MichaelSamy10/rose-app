@@ -37,7 +37,7 @@ export function DeleteAccountAlert({ onConfirm }: Props) {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <div className=" w-80 mx-auto flex items-center justify-center gap-3 *:w-52">
+          <div className="mx-auto flex w-full flex-col-reverse items-center justify-center gap-3 *:w-full sm:w-80 sm:flex-row sm:*:w-52">
 
           <AlertDialogCancel>{t('dialog.cancel')}</AlertDialogCancel>
           <AlertDialogAction onClick={onConfirm}>{t('dialog.action')}</AlertDialogAction>

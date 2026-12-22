@@ -130,7 +130,7 @@ export default function Profile() {
         <ProfileImage imageUrl={userInfo?.user.photo}/>
 
         {/* use nam */}
-        <div className="flex items-center gap-4 *:w-1/2">
+        <div className="flex flex-col gap-4 *:w-full sm:flex-row sm:items-center sm:*:w-1/2">
           {/* first name */}
           <FormField
             control={form.control}
@@ -231,7 +231,7 @@ export default function Profile() {
           )}
         />
 
-        <div className="mt-16 flex items-center justify-between">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 md:mt-16">
           <DeleteAccountAlert
             onConfirm={handleDeleteMyAccount}
           />

@@ -17,9 +17,9 @@ export default function ProductGallery({
   );
 
   return (
-    <div className="flex w-1/2 flex-col gap-4">
+    <div className="flex w-full flex-col gap-4 lg:w-1/2">
       {/* Image Gallery */}
-      <div className="flex h-100 items-center justify-center rounded-xl bg-zinc-50 dark:bg-zinc-900">
+      <div className="flex h-80 items-center justify-center rounded-xl sm:h-100 bg-zinc-50 dark:bg-zinc-900">
         {/* Active image */}
         <Image
           src={activeImage}
@@ -31,7 +31,7 @@ export default function ProductGallery({
       </div>
 
       {/* Products Thumbnails */}
-      <div className="flex flex-row gap-4">
+      <div className="flex flex-row gap-3 overflow-x-auto pb-1 sm:gap-4">
         {images.map((img, index) => (
           <div
             key={img}
@@ -44,7 +44,7 @@ export default function ProductGallery({
               width={90}
               height={110}
               className={cn(
-                'h-28 w-24 rounded-lg object-cover transition-all',
+                'h-20 w-16 shrink-0 rounded-lg object-cover transition-all sm:h-28 sm:w-24',
                 activeImage === img
                   ? 'border-2 border-maroon-600'
                   : 'border-transparent',

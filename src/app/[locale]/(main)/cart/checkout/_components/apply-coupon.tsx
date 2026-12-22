@@ -81,7 +81,7 @@ export default function ApplyCoupon({
           placeholder={t('coupon-placeholder')}
           {...register('coupon')}
         />
-        <Button className="px-4 py-2.5" type="submit">
+        <Button className="shrink-0 px-4 py-2.5" type="submit">
           <span>
             <TicketPercent size={24} />
           </span>

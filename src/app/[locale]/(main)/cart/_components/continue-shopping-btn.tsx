@@ -15,7 +15,7 @@ export default function ContinueShoppingBtn() {
   return (
     // Continue shopping button
     <Button
-      className="mt-6 h-10 w-52"
+      className="mt-6 h-10 w-full sm:w-52"
       onClick={() => router.push('/products')}
     >
       <MoveLeft size={20} className="rtl:rotate-180" />

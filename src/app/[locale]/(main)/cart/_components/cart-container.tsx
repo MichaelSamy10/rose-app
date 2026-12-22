@@ -100,8 +100,8 @@ export default function CartContainer() {
   return (
     <div className="container">
       {/* Cart Heading */}
-      <div className="flex flex-row justify-between">
-        <h2 className="text-5xl font-bold text-zinc-800 dark:text-zinc-50">
+      <div className="flex flex-row flex-wrap items-center justify-between gap-3">
+        <h2 className="text-3xl font-bold text-zinc-800 sm:text-5xl dark:text-zinc-50">
           {t('title')}
           <span className="ms-2 text-base font-medium text-zinc-400">
             {cartItems.length} {t('products')}
@@ -111,7 +111,7 @@ export default function CartContainer() {
       </div>
 
       {/* Cart items */}
-      <div className="mt-6 flex max-h-screen flex-col gap-4 overflow-auto rounded-xl border-2 border-zinc-200 p-5">
+      <div className="mt-6 flex max-h-screen flex-col gap-4 overflow-auto rounded-xl border-2 border-zinc-200 p-3 sm:p-5">
         {cartItems.length === 0 ? (
           <CartEmpty />
         ) : (

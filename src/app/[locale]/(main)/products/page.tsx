@@ -10,8 +10,8 @@ export default function ProductPage({
   searchParams,
 }: BuildSearchparamsProps) {
   return (
-    <div className="container mx-auto mb-44 mt-12 grid w-11/12 grid-cols-4 gap-6">
-      <div className="filtration col-span-1 space-y-6 border-b border-zinc-100 p-2 pr-6 *:py-2 md:border-b-0 md:border-e">
+    <div className="container mx-auto mb-20 mt-6 grid w-11/12 grid-cols-1 gap-6 md:mb-44 md:mt-12 md:grid-cols-4">
+      <div className="filtration col-span-1 space-y-4 border-b border-zinc-100 p-2 pb-6 *:py-2 md:space-y-6 md:border-b-0 md:border-e md:pe-6">
         {/* By Category */}
         <CategoryFilter searchParams={searchParams} />
 
@@ -23,7 +23,7 @@ export default function ProductPage({
       </div>
 
       {/* display products */}
-      <div className="products-content col-span-1 border-b border-zinc-100 pb-6 pe-5 md:col-span-2 lg:col-span-3">
+      <div className="products-content col-span-1 min-w-0 border-b border-zinc-100 pb-6 md:col-span-3 md:pe-5">
         <Suspense fallback={<ProductsListSkeleton />}>
           <ProductsList
             queryString={new URLSearchParams(

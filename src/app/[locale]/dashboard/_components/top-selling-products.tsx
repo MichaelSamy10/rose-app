@@ -9,7 +9,7 @@ export default function TopSellingProducts() {
   const t = useTranslations('pages.dashboard');
 
   return (
-    <div className="flex max-h-112 flex-col rounded-2xl bg-white p-6">
+    <div className="flex max-h-112 min-w-0 flex-col rounded-2xl bg-white p-4 sm:p-6">
       {/* title */}
       <TitleComponents title={t('top-selling-products')} />
       {/* content */}

@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function UpdateProductFormSkeleton() {
   return (
-    <div className="flex w-2/3 flex-col gap-5 rounded-2xl border-zinc-200 p-6">
+    <div className="flex w-full flex-col gap-5 rounded-2xl border-zinc-200 p-4 sm:p-6 xl:w-2/3">
       {/* Title Skeleton */}
       <div className="space-y-2">
         <Skeleton className="h-4 w-20" />

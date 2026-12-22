@@ -19,7 +19,7 @@ export default async function LowStockCard() {
           key={product._id}
           className="mb-2.5 flex items-center justify-between border-b border-gray-200 pb-2.5"
         >
-          <h3 className="max-w-[220px] truncate text-xl capitalize text-zinc-800">
+          <h3 className="max-w-[140px] truncate text-base sm:max-w-[220px] sm:text-xl capitalize text-zinc-800">
             {product.title}
           </h3>
           <span

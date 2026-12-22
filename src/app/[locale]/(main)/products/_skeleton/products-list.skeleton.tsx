@@ -2,7 +2,7 @@ import ProductItemSkeleton from '../../../../../components/skeleton/product-item
 
 export default function ProductsListSkeleton() {
   return (
-    <div className="products-list-skeleton grid w-11/12 grid-cols-3 gap-6">
+    <div className="products-list-skeleton grid w-full grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: 6 }, (_, i) => {
         return (
           <ProductItemSkeleton

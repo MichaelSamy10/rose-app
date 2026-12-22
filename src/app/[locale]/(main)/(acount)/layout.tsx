@@ -8,17 +8,17 @@ export default function Layout({
 }) {
 
   return (
-    <div className="my-7 container mx-auto">
+    <div className="container mx-auto my-7 w-11/12">
       {/* title */}
       <HeaderComponent />
-      <div className="container mx-auto grid h-screen grid-cols-4 gap-9">
+      <div className="grid grid-cols-1 gap-6 md:min-h-screen md:grid-cols-4 md:gap-9">
       {/* sidebar */}
-        <div className="col-span-1 ">
+        <div className="col-span-1">
           <SideBarAccount />
         </div>
 
         {/* content */}
-        <div className="col-span-3 bg-white">
+        <div className="col-span-1 min-w-0 bg-white md:col-span-3">
           {children}
         </div>
 

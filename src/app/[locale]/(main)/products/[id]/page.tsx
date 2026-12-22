@@ -25,8 +25,8 @@ export default async function ProductDetailsPage({
       </Suspense>
 
       {/* Reviews section */}
-      <div className='w-11/12 mx-auto border-t-2 py-10 grid grid-cols-3 gap-4'>
-        <div className='col-span-2'>
+      <div className='w-11/12 mx-auto border-t-2 py-10 grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-4'>
+        <div className='col-span-1 min-w-0 lg:col-span-2'>
 
           <Suspense fallback={<ReviewsSkeleton />}>
             <ReviewsList />
@@ -40,7 +40,7 @@ export default async function ProductDetailsPage({
       </div>
       
       {/* Related products section */}
-      <div className='w-11/12 mx-auto pb-10'>
+      <div className='w-11/12 mx-auto px-6 pb-10 lg:px-0'>
         <Suspense fallback={<RelatedProductsSkeleton />}>
           <RelatedProductsCarousel />
         </Suspense>

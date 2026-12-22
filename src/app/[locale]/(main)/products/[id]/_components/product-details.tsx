@@ -16,7 +16,7 @@ export default async function ProductDetails({
   );
 
   return (
-    <section className="container m-auto mb-12 mt-16 flex h-128 w-11/12 flex-row gap-16">
+    <section className="container m-auto mb-12 mt-6 flex w-11/12 flex-col gap-8 md:mt-16 lg:h-128 lg:flex-row lg:gap-16">
       {/* Product Gallery */}
       <ProductGallery images={product.images} />
 

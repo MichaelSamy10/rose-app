@@ -10,7 +10,7 @@ export default function Error() {
   return (
     <div className="error-page flex min-h-screen flex-col items-center justify-center gap-12">
       {/* Server Down Image */}
-      <div className="image-container relative mx-auto size-96">
+      <div className="image-container relative mx-auto size-64 sm:size-96">
         <Image
           src="/assets/images/server-down.png"
           alt="Server down image"

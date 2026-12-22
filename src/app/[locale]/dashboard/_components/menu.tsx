@@ -44,7 +44,7 @@ export default function Menu() {
       </div>
       <ul
         className={cn(
-          'dropdown-menu absolute bottom-full start-full z-50 min-w-56 rounded-lg border border-zinc-100 bg-white shadow-md duration-300',
+          'dropdown-menu absolute bottom-full end-0 z-50 lg:end-auto lg:start-full min-w-56 rounded-lg border border-zinc-100 bg-white shadow-md duration-300',
           isOpen
             ? 'visible opacity-100'
             : 'invisible opacity-0',

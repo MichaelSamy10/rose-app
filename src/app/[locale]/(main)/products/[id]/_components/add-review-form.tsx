@@ -88,7 +88,7 @@ export default function AddReviewForm({ productId }: AddReviewFormProps) {
     // Render
 
     return (
-        <div className="relative h-full col-span-1 border-s-2 border-zinc-200">
+        <div className="relative h-full col-span-1 border-t-2 border-zinc-200 pt-6 lg:border-s-2 lg:border-t-0 lg:pt-0">
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 className={cn(

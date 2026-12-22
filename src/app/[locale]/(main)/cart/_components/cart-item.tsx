@@ -71,26 +71,26 @@ export default function CartItem({ item }: CartItemProps) {
   };
 
   return (
-    <div className="flex h-40 flex-row gap-4 border-b border-b-zinc-200 pb-5 last:border-none dark:border-b-zinc-700">
+    <div className="flex min-h-40 flex-row gap-3 border-b sm:gap-4 border-b-zinc-200 pb-5 last:border-none dark:border-b-zinc-700">
       {/* Item image */}
       <Image
         src={item.product.imgCover}
         alt="cart-item"
         width={117}
         height={140}
-        className="rounded-lg"
+        className="h-28 w-20 shrink-0 rounded-lg object-cover sm:h-36 sm:w-[117px]"
       />
 
       {/* Item info */}
-      <div className="flex w-4/5 flex-1 flex-col justify-between">
-        <div className="flex flex-row justify-between">
+      <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
+        <div className="flex flex-row items-start justify-between gap-2">
           <div>
             {/* Item title */}
-            <h3 className="text-lg font-semibold text-maroon-700 dark:text-maroon-400">
+            <h3 className="text-base font-semibold text-maroon-700 sm:text-lg dark:text-maroon-400">
               {item.product.title}
             </h3>
             {/* Item rating */}
-            <div className="flex flex-row items-center gap-1">
+            <div className="flex flex-row flex-wrap items-center gap-1 text-sm sm:text-base">
               <Star
                 fill="orange"
                 stroke="orange"
@@ -111,21 +111,23 @@ export default function CartItem({ item }: CartItemProps) {
 
           {/* Remove button */}
           <Button
-            className="w-24"
+            className="w-auto shrink-0 px-3 sm:w-24"
+            aria-label={t('remove')}
             variant={'destructive'}
             onClick={onRemove}
           >
-            <Trash2 /> {t('remove')}
+            <Trash2 />
+            <span className="hidden sm:inline">{t('remove')}</span>
           </Button>
         </div>
 
         {/* Item price */}
-        <div className="flex flex-row items-end justify-between">
+        <div className="flex flex-row flex-wrap items-end justify-between gap-2">
           <p>
             <span className="font-medium text-maroon-600 dark:text-maroon-400">
               (×{quantity})
             </span>
-            <span className="ms-1 text-2xl font-bold">
+            <span className="ms-1 text-xl font-bold sm:text-2xl">
               {item.product.price * quantity}
             </span>
             <span className="ms-1 font-medium">
@@ -138,7 +140,7 @@ export default function CartItem({ item }: CartItemProps) {
             {/* Decrease button */}
             <Button
               variant={'secondary'}
-              className="size-12 px-4 py-2"
+              className="size-10 px-3 py-2 sm:size-12 sm:px-4"
               onClick={onDecrease}
             >
               <Minus size={20} />
@@ -150,7 +152,7 @@ export default function CartItem({ item }: CartItemProps) {
               min="1"
               width={100}
               height={50}
-              className="h-12 w-24"
+              className="h-10 w-14 text-center sm:h-12 sm:w-24"
               placeholder={item.quantity.toString()}
               value={quantity}
               onChange={onChangeHandler}
@@ -160,7 +162,7 @@ export default function CartItem({ item }: CartItemProps) {
             {/* Increase button */}
             <Button
               variant={'secondary'}
-              className="size-12 px-4 py-2"
+              className="size-10 px-3 py-2 sm:size-12 sm:px-4"
               onClick={onIncrease}
             >
               <Plus size={20} />

@@ -115,7 +115,7 @@ export default function UpdateProductForm({
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="flex w-2/3 flex-col gap-5 rounded-2xl border-zinc-200 p-6"
+        className="flex w-full flex-col gap-5 rounded-2xl border-zinc-200 p-4 sm:p-6 xl:w-2/3"
       >
         {/* Title */}
         <FormField
@@ -160,7 +160,7 @@ export default function UpdateProductForm({
           )}
         />
 
-        <div className="flex w-full gap-2">
+        <div className="flex w-full flex-col gap-2 sm:flex-row">
           {/* Price */}
           <FormField
             control={form.control}
@@ -281,7 +281,7 @@ export default function UpdateProductForm({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent position="popper">
-                    {categories?.map(
+                    {categories?.categories?.map(
                       (category: categories) => (
                         <SelectItem
                           key={category._id}
@@ -341,7 +341,7 @@ export default function UpdateProductForm({
         />
 
         {/* Cover image and product gallery images */}
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
           {/* Product cover image */}
           <GalleryDialog images={[product.imgCover]}>
             <Button

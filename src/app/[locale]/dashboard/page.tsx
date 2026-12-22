@@ -6,7 +6,7 @@ export default function Dashboard() {
   return (
     <main>
       <StatsSection />
-      <section className="container mx-auto mt-6 grid grid-cols-2 gap-6">
+      <section className="container mx-auto mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <TopSellingProducts />
         <LowStockProducts />
       </section>

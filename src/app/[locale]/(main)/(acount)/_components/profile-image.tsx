@@ -22,8 +22,8 @@ export default function ProfileImage({
     null,
   );
   return (
-    <div className="flex items-center gap-6 -mt-5">
-      <div className="relative h-24 w-24">
+    <div className="flex items-center gap-4 sm:-mt-5 sm:gap-6">
+      <div className="relative h-20 w-20 shrink-0 sm:h-24 sm:w-24">
         <Image
           src={
             preview || imageUrl || '/default-profile.png'

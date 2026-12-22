@@ -38,7 +38,7 @@ export default function CategoryTable() {
   );
 
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="flex flex-col gap-6 p-0 sm:p-6">
       {/* ──  Header ── */}
       <div className="mb-2 mt-3 flex flex-wrap items-center justify-between gap-4">
         {/* title */}
@@ -77,7 +77,7 @@ export default function CategoryTable() {
         <TableHeader className="bg-zinc-50">
           <TableRow className="*:text-zinc-900">
             <TableHead className="">{t('name')}</TableHead>
-            <TableHead className="pr-36">
+            <TableHead className="sm:pr-36">
               {t('products')}
             </TableHead>
             <TableHead></TableHead>

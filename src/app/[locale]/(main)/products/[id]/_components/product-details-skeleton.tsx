@@ -2,9 +2,9 @@ import React from 'react';
 
 export default function ProductDetailsSkeleton() {
   return (
-    <div className="container m-auto mb-12 mt-16 flex h-128 w-11/12 animate-pulse flex-row gap-16">
+    <div className="container m-auto mb-12 mt-6 flex w-11/12 animate-pulse flex-col gap-8 md:mt-16 lg:h-128 lg:flex-row lg:gap-16">
       {/* Gallery Skeleton */}
-      <div className="flex w-1/2 flex-col gap-4">
+      <div className="flex w-full flex-col lg:w-1/2 gap-4">
         {/* Main Image Skeleton */}
         <div className="h-100 w-full rounded-xl bg-zinc-200 dark:bg-zinc-700" />
 
@@ -17,7 +17,7 @@ export default function ProductDetailsSkeleton() {
       </div>
 
       {/* Content Skeleton */}
-      <div className="flex w-1/2 flex-col">
+      <div className="flex w-full flex-col lg:w-1/2">
         {/* Title and Price Section */}
         <div className="border-b-2 border-b-zinc-100 pb-4 dark:border-b-zinc-700">
           <div className="h-10 w-3/4 rounded bg-zinc-200 dark:bg-zinc-700" />

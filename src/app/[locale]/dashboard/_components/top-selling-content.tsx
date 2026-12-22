@@ -36,7 +36,7 @@ export default async function TopSellingCard() {
           )}
         >
           <div className="flex items-center gap-2">
-            <h3 className="max-w-[220px] truncate text-xl font-semibold capitalize text-zinc-800">
+            <h3 className="max-w-[140px] truncate text-base sm:max-w-[220px] sm:text-xl font-semibold capitalize text-zinc-800">
               {product.title}
             </h3>
             <span className="text-lg capitalize text-zinc-800">

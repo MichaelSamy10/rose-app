@@ -152,14 +152,14 @@ export default function ProductContent({
   }, [product._id]);
 
   return (
-    <div className="flex w-1/2 flex-col">
+    <div className="flex w-full flex-col lg:w-1/2">
       {/* Header */}
-      <div className="border-b-2 border-b-zinc-100 pb-4 text-3xl font-semibold text-zinc-800 dark:border-b-zinc-700 dark:text-zinc-50">
+      <div className="border-b-2 border-b-zinc-100 pb-4 text-2xl font-semibold text-zinc-800 md:text-3xl dark:border-b-zinc-700 dark:text-zinc-50">
         {/* Product Title */}
         <h1>{product.title}</h1>
 
         {/* Price Details */}
-        <div className="mt-2 flex flex-row gap-3">
+        <div className="mt-2 flex flex-row flex-wrap gap-3">
           <div className="flex flex-row items-center gap-2">
             {/* Price */}
             <span className="text-zinc-300 line-through dark:text-zinc-500">
@@ -210,7 +210,7 @@ export default function ProductContent({
       </div>
 
       {/* Description */}
-      <p className="mt-4 h-72 overflow-auto leading-none text-zinc-600 dark:text-zinc-400">
+      <p className="mt-4 max-h-72 overflow-auto leading-snug text-zinc-600 lg:h-72 lg:leading-none dark:text-zinc-400">
         {product.description}
       </p>
 

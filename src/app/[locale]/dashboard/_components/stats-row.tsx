@@ -87,10 +87,10 @@ export default async function StatsRow() {
   ];
 
   return (
-    <section className="container mb-6 mt-2 flex h-80 flex-row gap-6">
-      <div className="w-5/12 rounded-2xl bg-white p-6 shadow-sm">
+    <section className="container mb-6 mt-2 flex flex-col gap-6 xl:h-80 xl:flex-row">
+      <div className="w-full rounded-2xl bg-white p-4 shadow-sm sm:p-6 xl:w-5/12">
         {/* Overview Cards */}
-        <div className="grid h-full grid-cols-2 gap-4">
+        <div className="grid h-full grid-cols-1 gap-4 min-[420px]:grid-cols-2">
           {stats.map((stat, index) => (
             <div
               key={index}
@@ -125,7 +125,7 @@ export default async function StatsRow() {
       </div>
 
       {/* Categories overview */}
-      <div className="flex h-80 flex-1 flex-col gap-4 rounded-2xl bg-white p-6">
+      <div className="flex h-80 min-w-0 flex-1 flex-col gap-4 rounded-2xl bg-white p-4 sm:p-6">
         <h2 className="text-2xl font-semibold text-zinc-800">
           {t('header')}
         </h2>

@@ -23,7 +23,7 @@ export default async function UpdateProduct({
   );
 
   return (
-    <div className="w-4/5 p-6">
+    <div className="w-full p-0 sm:p-6 xl:w-4/5">
       <h2 className="mb-6 flex items-center gap-1 text-2xl font-semibold text-zinc-800">
         <span className="shrink-0">{t('header')}:</span>
         <span className="truncate" title={product.title}>

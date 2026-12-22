@@ -8,7 +8,7 @@ export default function AddProduct() {
   );
 
   return (
-    <div className="w-4/5 p-6">
+    <div className="w-full p-0 sm:p-6 xl:w-4/5">
       <h2 className="mb-6 text-2xl font-semibold text-zinc-800">
         {t('header')}
       </h2>

@@ -70,7 +70,7 @@ export default function RelatedProductsCarousel() {
                         {products.map((product: Product) => (
                             <CarouselItem
                                 key={product._id}
-                                className="flex basis-1/2 items-center justify-center md:basis-1/3 lg:basis-1/4"
+                                className="flex basis-full items-center justify-center sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
                             >
                                 <ProductItem
                                     _id={product._id}

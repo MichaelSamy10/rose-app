@@ -11,7 +11,7 @@ export default function HeaderComponent({ className} : props) {
 
   return (
     <div className=" p-5">
-      <h1 className={cn("font-extrabold mb-3 text-4xl text-zinc-800 tracking-wider" , className)}>
+      <h1 className={cn("font-extrabold mb-3 text-3xl text-zinc-800 tracking-wider md:text-4xl" , className)}>
         {t('title')}
        </h1>
     </div>
