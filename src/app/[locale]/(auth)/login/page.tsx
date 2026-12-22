@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import LoginForm from './_components/login-form';
+import DemoLoginButton from './_components/demo-login-button';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import DecoratedText from '@/components/features/auth/decorated-text';
@@ -19,6 +20,11 @@ export default function LoginPage() {
 
         {/* login form */}
         <LoginForm />
+
+        {/* demo account (recruiters) */}
+        <Suspense fallback={null}>
+          <DemoLoginButton />
+        </Suspense>
       </div>
       {/* footer */}
       <footer>

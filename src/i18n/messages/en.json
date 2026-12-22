@@ -293,7 +293,10 @@
         "passwordLabel": "Password",
         "forgotPassword": "Forgot Password?",
         "rememberMe": "Remember Me",
-        "button": "Login"
+        "button": "Login",
+        "demoButton": "Try the demo (no sign-up)",
+        "demoHint": "No account needed. Explore the app with a demo user.",
+        "or": "or"
       },
       "footer": "Don’t have an account yet?",
       "register": "Create one now!"

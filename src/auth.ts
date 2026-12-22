@@ -6,6 +6,32 @@ if (!process.env.NEXTAUTH_URL && process.env.VERCEL_URL) {
   process.env.NEXTAUTH_URL = `https://${process.env.VERCEL_URL}`;
 }
 
+async function signInWithApi(email?: string, password?: string) {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/auth/signin`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    },
+  );
+  const payload: APIResponse<LoginResponse> = await response.json();
+  if ('error' in payload) {
+    throw new Error(payload.error);
+  }
+  if (!payload?.user) {
+    const message = (payload as { message?: string })?.message;
+    throw new Error(message || 'Login failed, please try again');
+  }
+  return {
+    id: payload.user._id,
+    accessToken: payload.token,
+    user: payload.user,
+  };
+}
+
 export const authOptions: NextAuthOptions = {
   pages: {
     signIn: '/login',
@@ -36,35 +62,27 @@ export const authOptions: NextAuthOptions = {
   },
   providers: [
     Credentials({
+      id: 'credentials',
       name: 'Credentials',
       credentials: {
         email: {},
         password: {},
       },
-      authorize: async credentials => {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/auth/signin`,
-          {
-            method: 'POST',
-            body: JSON.stringify({
-              email: credentials?.email,
-              password: credentials?.password,
-            }),
-            headers: {
-              'Content-Type': 'application/json',
-            },
-          },
-        );
-        const payload: APIResponse<LoginResponse> =
-          await response.json();
-        if ('error' in payload) {
-          throw new Error(payload.error);
+      authorize: credentials =>
+        signInWithApi(credentials?.email, credentials?.password),
+    }),
+    // Demo account for recruiters/visitors. Credentials live only in
+    // server-side env vars and are never sent to the browser.
+    Credentials({
+      id: 'demo',
+      name: 'Demo',
+      credentials: {},
+      authorize: () => {
+        const { DEMO_EMAIL, DEMO_PASSWORD } = process.env;
+        if (!DEMO_EMAIL || !DEMO_PASSWORD) {
+          throw new Error('Demo account is not configured');
         }
-        return {
-          id: payload.user._id,
-          accessToken: payload.token,
-          user: payload.user,
-        };
+        return signInWithApi(DEMO_EMAIL, DEMO_PASSWORD);
       },
     }),
   ],
